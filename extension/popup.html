@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f4f7fb;
+      --ink: #152f54;
+      --muted: #526582;
+      --line: #dce5ef;
+      --panel: white;
+      --accent: #046e69;
+      --soft: #dff6ef;
+      --alert: #932f2d;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #101c30;
+        --ink: #edf5ff;
+        --muted: #bbcadf;
+        --line: #314660;
+        --panel: #1b2b44;
+        --accent: #64efe0;
+        --soft: #103e43;
+        --alert: #ffaca5;
+      }
+    }
+    body {
+      width: 358px;
+      margin: 0;
+      padding: 16px;
+      color: var(--ink);
+      background: var(--paper);
+      font:
+        13px/1.5 "Segoe UI",
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    h3 {
+      font-size: 16px;
+      margin: 0 0 10px;
+    }
+    h3 img {
+      border-radius: 7px;
+    }
+    p {
+      margin: 7px 0;
+    }
+    p:empty {
+      display: none;
+    }
+    hr {
+      display: none;
+    }
+    #info,
+    #locks,
+    #status {
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    #info {
+      font-size: 12px;
+    }
+    #toggle {
+      margin-bottom: 4px;
+    }
+    button {
+      background: var(--panel);
+      color: var(--ink);
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      font: inherit;
+      margin: 5px 0;
+    }
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    #stop {
+      color: var(--alert);
+    }
+    #resume {
+      color: var(--accent);
+    }
+    #center {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: var(--panel);
+    }
+    #summary {
+      background: var(--soft);
+      color: var(--accent);
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    #activity {
+      list-style: none;
+      padding: 0;
+      max-height: 192px;
+      overflow: auto;
+      font-size: 12px;
+      margin: 0;
+    }
+    #activity li {
+      padding: 8px 0;
+      overflow-wrap: anywhere;
+    }
+    #activity li + li {
+      border-top: 1px solid var(--line);
+    }
+    #filter,
+    #agentFilter {
+      font: inherit;
+      font-size: 12px;
+      border-radius: 7px;
+      padding: 5px 8px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      margin: 2px 0 5px;
+    }
+    #activity summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 11px;
+      padding: 4px 0;
+    }
+    #activity small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    #activity .issue {
+      color: var(--alert);
+    }
+    #activity .live {
+      color: var(--accent);
+      font-weight: bold;
+    }
+  </style>
+  <h3 style="display: flex; gap: 10px; align-items: center">
+    <img src="icon32.png" width="30" alt="" />浏览器副驾驶 3.1.0
+  </h3>
+  <div id="info"></div>
+  <button id="toggle">排除本站</button>
+  <hr />
+  <button id="pause">暂停</button>
+  <button id="resume">继续</button>
+  <button id="stop">停止任务</button>
+  <p id="videoInfo"></p>
+  <button id="videoStart" hidden>开始录屏（本页，无声音）</button
+  ><button id="videoStop" hidden>停止录屏</button>
+  <p id="locks"></p>
+  <p id="status"></p>
+  <section id="center">
+    <strong>任务中心</strong>
+    <p id="summary" aria-live="polite">正在读取任务…</p>
+    <select id="filter" aria-label="筛选记录">
+      <option value="all">全部记录</option>
+      <option value="failed">只看异常</option>
+      <option value="success">只看成功</option></select
+    ><input
+      id="agentFilter"
+      placeholder="筛选 Agent"
+      style="width: 120px; margin-left: 6px"
+    />
+    <ul id="activity"></ul>
+  </section>
+  <script src="popup.js"></script>
+</html>

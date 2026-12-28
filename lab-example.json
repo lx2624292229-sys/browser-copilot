@@ -1,0 +1,63 @@
+{
+  "html": "<!doctype html><meta charset=\"utf-8\"><label>编号<input id=\"code\"></label><button id=\"query\" onclick=\"fetch('/api/test').then(r=>r.json()).then(data=>document.querySelector('#out').textContent=data.name)\">查询</button><div id=\"out\"></div>",
+  "seed": {
+    "cookies": {
+      "theme": "blue"
+    },
+    "local": {
+      "demo": "示例"
+    },
+    "session": {
+      "count": "2"
+    }
+  },
+  "mock": [
+    {
+      "path": "/api/test",
+      "body": {
+        "name": "示例结果"
+      },
+      "delayMs": 200
+    }
+  ],
+  "trace": true,
+  "video": true,
+  "har": true,
+  "steps": [
+    {
+      "cmd": "fill",
+      "selector": "#code",
+      "value": "123"
+    },
+    {
+      "cmd": "click",
+      "selector": "#query"
+    },
+    {
+      "cmd": "wait",
+      "selector": "#out"
+    },
+    {
+      "cmd": "text",
+      "selector": "#out",
+      "expect": "示例结果"
+    },
+    {
+      "cmd": "js",
+      "code": "document.querySelector('#code').value + '-ok'",
+      "expect": "123-ok"
+    },
+    {
+      "cmd": "storage"
+    },
+    {
+      "cmd": "aria"
+    },
+    {
+      "cmd": "shot"
+    },
+    {
+      "cmd": "pdf"
+    }
+  ]
+}

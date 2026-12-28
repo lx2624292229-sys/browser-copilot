@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Co-Pilot 浏览器副驾驶",
+  "version": "3.1.0",
+  "description": "配合本机 多 Agent，默认允许操作 HTTP 和 HTTPS 网页，可暂停或排除站点。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "webNavigation",
+    "scripting",
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "downloads",
+    "cookies"
+  ],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "icon16.png",
+    "20": "icon20.png",
+    "24": "icon24.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
+    "64": "icon64.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icon16.png",
+      "20": "icon20.png",
+      "24": "icon24.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "64": "icon64.png",
+      "128": "icon128.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "浏览器副驾驶"
+  }
+}

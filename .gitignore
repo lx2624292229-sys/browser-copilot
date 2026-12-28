@@ -1,0 +1,16 @@
+# 本机元数据与本地产物
+extension/connection.json
+*.key
+artifacts/
+uploads/
+screenshots/
+.browser-copilot/
+
+# 依赖与缓存
+node_modules/
+*.log
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
