@@ -125,11 +125,12 @@ node $cli release 42                 # 释放占用，不关闭页面
 - 仓库**不包含**任何本机密钥与业务数据：`extension/connection.json`、`%USERPROFILE%\.browser-copilot\*.key`（含 `browser.key`/`cli.key`）、`artifacts/`、`uploads/`、`screenshots/` 均为安装或运行后本机生成。
 - 写操作结果未知时先回读业务状态，不做盲目重放；`browser_flow` 写入建议传稳定的 `plan.executionId` 防重。
 
-## 第三方组件与许可
+## 许可证
 
-- `vendor/playwright-core/`：Microsoft Playwright，Apache-2.0（保留 `LICENSE`、`NOTICE`、`ThirdPartyNotices.txt`）。
-- `vendor/ffmpeg-1011/`：ffmpeg，LGPL v2.1（保留 `COPYING.LGPLv2.1`），仅用于录屏/媒体转码。
-- 其余目录为本项目源码。
+- 本项目源码采用 **MIT License**，全文见仓库根目录 [`LICENSE`](./LICENSE)；Copyright (c) 2026 BinJA。
+- `vendor/` 为第三方运行时，保留各自许可证：
+  - `vendor/playwright-core/`：Microsoft Playwright，Apache-2.0（见其 `LICENSE`、`NOTICE`、`ThirdPartyNotices.txt`）。
+  - `vendor/ffmpeg-1011/`：ffmpeg，LGPL v2.1（见 `COPYING.LGPLv2.1`），仅用于录屏/媒体转码。
 
 ---
 
