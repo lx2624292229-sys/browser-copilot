@@ -221,14 +221,6 @@ async function page(target, cmd, args) {
   if (result.error) throw Error(result.error);
   return result.data;
 }
-async function approve(target, description) {
-  const answer = await execute(
-    target,
-    (text) => ({ yes: window.confirm(text) }),
-    ["浏览器副驾驶请求确认\n" + description],
-  );
-  if (!answer.yes) throw Error("用户已取消");
-}
 async function handle(cmd, a, ctx) {
   if (ctx.version !== generation || Date.now() >= ctx.deadline)
     throw Error("已暂停、停止或到达期限");
@@ -389,7 +381,6 @@ async function handle(cmd, a, ctx) {
     if (frameId !== 0) throw Error("标签操作仅支持主页面");
     if (a.doc) await page(target, "documentCheck", { doc: a.doc });
     if (cmd === "close") {
-      await approve(target, "关闭当前标签页，未保存内容可能丢失");
       if (
         ctx.version !== generation ||
         Date.now() >= ctx.deadline ||
@@ -546,11 +537,6 @@ async function handle(cmd, a, ctx) {
     };
   }
   if (cmd === "record") {
-    if (a.action === "start")
-      await approve(
-        target,
-        "开始录制当前站点的点击和普通表单值，停止后将把步骤返回本机。",
-      );
     if (!["start", "stop"].includes(a.action))
       throw Error("录制操作应为 start 或 stop");
     await recordingWrite;

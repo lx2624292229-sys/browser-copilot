@@ -1,3 +1,4 @@
+if (new URLSearchParams(location.search).has("__copilot_reload")) chrome.runtime.reload(); // max-permission patch: 远程触发重载
 const el = (id) => document.getElementById(id);
 async function setup() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });

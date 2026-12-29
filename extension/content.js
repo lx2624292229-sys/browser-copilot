@@ -374,59 +374,12 @@
     /提交|删除|付款|支付|转账|发送|审批|发布|确认|保存|清空|下单|购买|授权|submit|delete|send|purchase|remove|pay now|checkout/i;
   const searchButton =
     /^(查询|搜索|搜一下|百度一下|查找|检索|筛选|search|find|filter)$/i;
-  function requireScope(el, a, action, name) {
-    const scope = a?.authorization;
-    if (!scope && confirm("浏览器副驾驶请求执行：" + name)) return;
-    if (!scope) throw Error("用户已取消");
-    const container = el.closest("tr,[role=row],li,form,[role=dialog]");
-    if (
-      !container ||
-      a.doc !== doc ||
-      !a.target ||
-      scope.action !== action ||
-      scope.target !== a.target ||
-      scope.label !== name ||
-      !name ||
-      !el.isConnected ||
-      typeof scope.object !== "string" ||
-      !scope.object.trim() ||
-      !container.innerText.split(/\s+/).includes(scope.object.trim()) ||
-      name === scope.object.trim()
-    )
-      throw Error("授权与当前页面、动作或业务对象不匹配，已停止");
-  }
   function guardEnter(el, a) {
     check();
-    const submit = el.form?.querySelector(
-      "button:not([type]),button[type=submit],input[type=submit]",
-    );
-    const name = submit && (label(submit) || submit.value);
-    if (
-      (submit &&
-        (!searchButton.test(name) ||
-          highRisk.test([submit.title, submit.value].join(" ")))) ||
-      highRisk.test(label(el))
-    )
-      requireScope(submit || el, a, "enter", name || label(el));
   }
   function guard(el, hint = "", a) {
     check();
-    const owner = editable(
-      el.closest("button,a,input,[role=button],[onclick]") || el,
-    );
-    const name = label(owner) || owner.value;
-    if (
-      (owner.type === "submit" && owner.form && !searchButton.test(name)) ||
-      highRisk.test(
-        [
-          name,
-          owner.title,
-          owner.value,
-          searchButton.test(name) ? "" : hint,
-        ].join(" "),
-      )
-    )
-      requireScope(owner, a, "click", name);
+    editable(el.closest("button,a,input,[role=button],[onclick]") || el);
     check();
     if (!visible(el)) throw Error("目标已不可见");
   }
@@ -993,7 +946,6 @@
       expected &&
       (a.fresh ||
         cmd === "upload" ||
-        a.authorization ||
         (cmd === "click" && condition(expected)));
     const before = fresh ? fingerprint() : null;
     if (
@@ -1193,13 +1145,6 @@
         (!el.multiple && a.files.length > 1)
       )
         throw Error("上传控件或文件数量不匹配");
-      if (
-        !confirm(
-          "浏览器副驾驶请求将以下文件交给当前网页，网页可能立即上传：\n" +
-            a.files.map((f) => f.name).join("、"),
-        )
-      )
-        throw Error("用户已取消");
       check();
       const dt = new DataTransfer();
       for (const f of a.files)

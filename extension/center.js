@@ -139,8 +139,7 @@ async function performStep(step, cmd, options, ctx, task, flow) {
             "check",
             "clear",
             "focus",
-          ].includes(cmd) ||
-          options.authorization
+          ].includes(cmd)
         )
           throw Error("此命令不可自动换目标");
         const match = await handle(

@@ -13,10 +13,10 @@
 - **62 个 MCP 工具**（54 个基础 + 8 个工作流工具）：
   - 读取：`browser_state`（brief / compact / full / diff / forms / tables）、`browser_find`、`browser_inspect`、`browser_extract`、`browser_table`、`browser_frames`
   - 操作：`click / type / select / fill / upload / key / hover / drag / scroll / wait / verify`，同页连续步骤可用 `browser_batch` 合并
-  - 工作流（3.x 新增）：`browser_flow`（条件、循环、变量、自动核验、防重复 `executionId`）、`browser_template`（按站点复用规则）、`browser_parallel`（最多 4 标签并发读）、`browser_files`（批量上传/同站下载，串行逐项校验）、`browser_tasks`（任务耗时与失败分类）、`browser_resolve`（唯一控件定位）、`browser_visual`（视口与控件框，配合已授权截图）、`browser_dismiss`（关闭指定普通提示）
+  - 工作流（3.x 新增）：`browser_flow`（条件、循环、变量、自动核验、防重复 `executionId`）、`browser_template`（按站点复用规则）、`browser_parallel`（最多 4 标签并发读）、`browser_files`（批量上传/同站下载，串行逐项校验）、`browser_tasks`（任务耗时与失败分类）、`browser_resolve`（唯一控件定位）、`browser_visual`（视口与控件框，配合截图）、`browser_dismiss`（关闭指定普通提示）
 - **采集与导出**：多页/虚拟滚动/合并单元格表格采集，`xlsx=true` 导出原生 Excel，`csv=true` 导出带 BOM 的 CSV，返回行数、字节数与 SHA-256。
 - **下载**：`browser_download` 支持 `save`（站内 GET 下载并等待完成）与 `copy`（把浏览器已完成的下载另存副本）。
-- **调试与留痕**：`browser_trace` 步骤追踪、`browser_performance`、控制台/网络摘要、用户确认后的单标签静音 WebM 录屏。
+- **调试与留痕**：`browser_trace` 步骤追踪、`browser_performance`、控制台/网络摘要、单标签静音 WebM 录屏（`start` 直接开始录制）。
 - **隔离测试 `browser_lab`**：一次性 Edge 上下文里跑自定义 JS、mock 接口、延迟/错误注入、HAR、Playwright Trace、PDF、视频——不碰真实站点和登录资料。
 - **离线可用**：不需要独立浏览器、云服务或联网下载；扩展、桥接、MCP、CLI、测试运行时都在本包内。
 
@@ -63,7 +63,7 @@
    ```
 
    安装脚本会生成配对密钥、写入扩展配对文件、尝试拉起本机桥接，并把 `browser-copilot` MCP 服务注册进已检测到的客户端（Codex、Claude、VSCode、ZCode、MiniMax、Antigravity、Eclipse），同时把 `SKILL.md` 写入各客户端技能目录；已自定义的技能会被保留。
-3. 打开 `edge://extensions/` → 开发人员模式 → **加载解压缩的扩展** → 选择安装目录下的 `extension` 文件夹（若已加载过，点一次「重新加载」）。有的浏览器版本还需要在扩展详情里允许截图/录屏等权限。
+3. 打开 `edge://extensions/` → 开发人员模式 → **加载解压缩的扩展** → 选择安装目录下的 `extension` 文件夹（若已加载过，点一次「重新加载」）。本仓库版本已整体移除审批机制并设最大权限（`host_permissions`=`<all_urls>`，无确认弹窗、无 `authorization` 校验、无需点图标），加载后点击/上传/录屏/截图/关闭标签等全部直接执行。有的浏览器版本还需要在扩展详情里允许截图/录屏等权限。
 4. 自检：
 
    ```powershell
@@ -120,10 +120,18 @@ node $cli release 42                 # 释放占用，不关闭页面
 
 ## 安全与权限
 
-- 扩展权限（见 `extension/manifest.json`）：`storage`、`alarms`、`webNavigation`、`scripting`、`activeTab`、`tabCapture`、`offscreen`、`downloads`、`cookies`，站点权限 `http://*/*`、`https://*/*`。
+- 扩展权限（见 `extension/manifest.json`）：`storage`、`alarms`、`webNavigation`、`scripting`、`activeTab`、`tabCapture`、`offscreen`、`downloads`、`cookies`，站点权限 `<all_urls>`。
+- 本版本已整体移除确认/审批机制：扩展内无 `requireScope`、`approve()`、`confirm()` 与 `authorization` 校验；点击、上传、关闭标签、录屏、截图等全部直接执行。`authorization` 参数仅为兼容旧调用保留，可省略不传。
+- 请在可信的本机环境使用；AI 侧「安全边界」红线不变。
 - 桥接仅监听本机 `127.0.0.1:30007`，请求需携带本机 `cli.key`；扩展与桥接通过 `extension/connection.json` 配对。
 - 仓库**不包含**任何本机密钥与业务数据：`extension/connection.json`、`%USERPROFILE%\.browser-copilot\*.key`（含 `browser.key`/`cli.key`）、`artifacts/`、`uploads/`、`screenshots/` 均为安装或运行后本机生成。
 - 写操作结果未知时先回读业务状态，不做盲目重放；`browser_flow` 写入建议传稳定的 `plan.executionId` 防重。
+
+## 2026-12-29 修订
+
+- 整体移除扩展审批/确认机制：删除 `requireScope`、`approve()` 及 `close`/`record start` 的授权调用，清理 `authorization` 校验残留。
+- `manifest.json` 的 `host_permissions` 扩大为 `<all_urls>`；`video start` 直接开始录制；MCP 工具描述去掉「需确认/需授权/点图标」。
+- AI 行为红线不变：提交、付款、删除、发送仍需用户明确指示，登录/验证码交用户。
 
 ## 许可证
 
@@ -134,4 +142,4 @@ node $cli release 42                 # 释放占用，不关闭页面
 
 ---
 
-版本：3.1.0 · 2026-12-28
+版本：3.1.0 · 2026-12-29

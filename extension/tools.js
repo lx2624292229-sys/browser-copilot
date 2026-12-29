@@ -173,9 +173,14 @@ async function videoCommand(a, ctx, tab) {
       expires: Date.now() + 90000,
     };
     await session.set({ video: v });
+    await beginVideo(tab.id); // max-permission patch: 直接开始录制，无需点击弹窗
+    const v2 = (await session.get("video")).video;
     return {
-      state: v.state,
-      instruction: "请在 90 秒内点击当前标签页的扩展图标并选择开始录屏",
+      state: v2.state,
+      filename: v2.filename,
+      downloadId: v2.downloadId,
+      error: v2.error,
+      bytes: v2.size,
     };
   }
   if (!video || video.agent !== ctx.agent || video.tabId !== tab.id)

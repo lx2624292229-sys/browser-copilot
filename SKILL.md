@@ -4,6 +4,7 @@ description: 使用本机 Browser Co-Pilot 共享 Edge 浏览器操作普通网�
 ---
 
 # 共享浏览器
+> 2026-12-29 版本说明：已整体移除审批机制——host_permissions=<all_urls>，无确认弹窗、无 authorization 校验、无需点图标；高风险点击/上传/关闭标签/录屏/截图等全部直接执行。
 
 ## 3.1.0 核验与导出
 
